@@ -1,8 +1,10 @@
 import java.util.ArrayList;
 public class Class{
+    private String className;
     private ArrayList<InstanceVariable> instanceVariables;
 
-    public Class() {
+    public Class(String className) {
+        this.className = className;
         instanceVariables = new ArrayList<InstanceVariable>();
     }
 
@@ -22,5 +24,28 @@ public class Class{
                 instanceVariables.remove(i);
             }
         }
+    }
+
+    public String classToString() {
+        StringBuilder returnString = new StringBuilder(200);//initial capacity 200
+        returnString.append("public class " + className + "{\n");
+        for (InstanceVariable var : instanceVariables) {//add variable declarations
+            returnString.append(InstanceVariable.declarationToString(var));
+        }
+        returnString.append("\n");
+        returnString.append("\tpublic " + className + "(");
+        boolean first = true;//is this the first variable to be added to the constructor?
+        for (InstanceVariable var : instanceVariables) {//add variables to constructor header
+            if (var.isConstructorEnabled()) {
+                if (!first) {
+                    returnString.append(", ");
+                } else {
+                    first = false;
+                }
+                returnString.append(var.getVariableType() + " " + var.getVariableName());
+            }
+        }
+        returnString.append(") {\n");
+        return returnString.toString();
     }
 }
